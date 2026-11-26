@@ -144,6 +144,30 @@ On-device (toybox sh) version: [`scripts/taiyi_clean.sh`](scripts/taiyi_clean.sh
 A watchdog that deletes duplicates as they appear and records evidence first:
 [`scripts/taiyi_guard.sh`](scripts/taiyi_guard.sh). It dies on reboot and must be re-armed.
 
+### Clearing the pending queue
+
+```sh
+adb shell "content delete --uri content://downloads/all_downloads --where \"_id=16598\""
+# SecurityException: requires android.permission.ACCESS_ALL_DOWNLOADS (shell cannot do it)
+
+adb shell "pm clear com.android.providers.downloads"   # works: wipes the whole DM history
+```
+
+### Stopping the service
+
+```sh
+adb shell "pm disable-user --user 0 com.xiaomi.aiservice"
+# SecurityException: Cannot disable system packages.   (HyperOS)
+
+adb shell "cmd package suspend --user 0 com.xiaomi.aiservice"   # works, reversible
+adb shell "am force-stop com.xiaomi.aiservice"
+# revert: adb shell "cmd package unsuspend --user 0 com.xiaomi.aiservice"
+```
+
+Suspension stops the service (no new downloads) but also takes Gallery's AI tagging,
+AI search, OCR and translation offline. Profiles other than user 0 (e.g. a work profile)
+must be handled separately — shell cannot touch them.
+
 ## Suggested fix (for Xiaomi)
 
 1. Always delete the staged `.taiyi` after install **and on failure**.
