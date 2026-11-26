@@ -46,12 +46,17 @@ This is app-private external storage: invisible to the normal Files app and to
 | 2026-09-30 | `plugin/tag/5/` | 176 (up to `tag2-316.taiyi`) | 4.9 GB |
 | 2026-11-15 | `plugin/wps/4/` | 56 (`plugin-wps-wps-1-1` … `-1-55`) | 851 MB |
 | 2026-11-15 | `plugin/ai_search_mtk/7/` | 106 (`plugin-aisearch-aisearch_mtk-3-1` … `-105`) | 1.3 MB |
+| 2026-11-26 | `plugin/ocr_plugin_baidu/3/` | 30 | 557 MB |
+| 2026-11-26 | `plugin/ai_search_mtk/8/` | 18 | 292 KB |
+| 2026-11-26 | `model/ocr_model_baidu/2/` | 30 `.model` files (`ocrgve_resource_generalocr-1.taiyi-N.model`) | 341 MB |
 
 - Every copy inside a directory is **byte-identical**
   (`md5 27605b3ab7ee8a2910c281e9c74efa33` for the 78,552,271 B files)
 - ~100 copies of a 78 MB file were created within ~2 minutes
 - Bursts: 2026-08-07/08/18/22/24/26/28/29/30/31, 09-07, 09-10, 09-19, 09-20, 09-24,
-  10-19, 10-24, 10-30
+  10-19, 10-24, 10-30, 11-22
+- Not only `.taiyi`: model payloads get the same treatment
+  (`…-1.taiyi-19.model`, 11.9 MB each)
 
 Raw `ls -la` output: [`evidence/2026-09-30-file-list.txt`](evidence/2026-09-30-file-list.txt)
 
@@ -80,6 +85,28 @@ DownloadManager: Deleting .../framework_f3/7/plugin-framework-framework_f3-7.tai
 
 Full excerpt: [`evidence/log-excerpt.txt`](evidence/log-excerpt.txt)
 
+## The burst mechanism: queued duplicates
+
+The app never checks whether the same download is already pending. While Wi-Fi is off, every
+`checkDownloadAll` adds another `DownloadManager` row that waits for the network — so they pile
+up and all fire at once when Wi-Fi returns. That is why dozens of copies appear within minutes.
+
+`dumpsys activity provider com.android.providers.downloads` (2026-11-26):
+
+```
+Download #16598: ocr-ocr_baidu-1.taiyi  destination=4 status=195
+   notificationpackage=com.xiaomi.aiservice  uid=10428  allowed_network_types=2 (WIFI only)
+Download #16597: source_generalocr-1.taiyi.model ... uid=10428
+Download #16596: ...aisearch_qnn-3.taiyi ... uid=10428
+```
+
+- 21 pending rows, all `uid=10428`, all `status=195` (`STATUS_WAITING_FOR_NETWORK`)
+- `destination=4` (`DESTINATION_FILE_URI`) with `_data=null` — which is why the system
+  Downloads app shows them as **nameless “Queued” entries** (「キューに登録済み」)
+- The same three resources repeat (#16585–#16598): every retry enqueues a new row
+
+Full dump: [`evidence/2026-11-26-queued-downloads.txt`](evidence/2026-11-26-queued-downloads.txt)
+
 ## Why the user cannot stop it
 
 - `Settings → Model management → モデルを管理 → Wi-Fiで自動アップデート` (key
@@ -103,7 +130,7 @@ The bundled [`scripts/capture_evidence.ps1`](scripts/capture_evidence.ps1) colle
 
 ## Workaround
 
-Delete only the numbered duplicates, keep the base file
+Delete only the numbered duplicates (`.taiyi` **and** `.model`), keep the base file
 (`X.taiyi` stays, `X-N.taiyi` goes; orphan groups with no base are removed entirely):
 
 ```powershell
@@ -166,3 +193,4 @@ No Xiaomi binaries (APK/DEX/models) are included — only text evidence and my o
 システムコンポーネントであり、販売元では修正できない。
 
 詳細レポート: [`docs/taiyi-report-ja.pdf`](docs/taiyi-report-ja.pdf)（4 ページ）
+

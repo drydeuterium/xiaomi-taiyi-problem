@@ -1,0 +1,282 @@
+DownloadManager の保留エントリ抜粋（2026-11-26 11:0x 取得）
+取得: adb shell "dumpsys activity provider com.android.providers.downloads"
+抽出条件: uid=10428 (com.xiaomi.aiservice) のエントリのみ
+
+status=195 は Downloads.Impl.STATUS_WAITING_FOR_NETWORK（ネットワーク待ち）。
+allowed_network_types=2 は NETWORK_WIFI のみを許可。
+そのため Wi-Fi 未接続時は「キューに登録済み」のまま残り、接続時に一斉に実行される。
+
+======================================================================
+Download #16598:
+      _id=16598 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795657106203 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16597:
+      _id=16597 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795657106177 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16596:
+      _id=16596 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795657106135 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16595:
+      _id=16595 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795654811120 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16594:
+      _id=16594 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795654811082 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16593:
+      _id=16593 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795654811028 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16591:
+      _id=16591 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795651468673 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16590:
+      _id=16590 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795651468651 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16589:
+      _id=16589 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795651468615 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16588:
+      _id=16588 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795639810596 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16587:
+      _id=16587 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795639810562 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16586:
+      _id=16586 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795639810488 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16585:
+      _id=16585 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795635586243 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16584:
+      _id=16584 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795635586207 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16583:
+      _id=16583 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795635586141 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16582:
+      _id=16582 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795628252358 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16581:
+      _id=16581 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795628252321 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16580:
+      _id=16580 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795628252266 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16577:
+      _id=16577 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/42d39824-30b2-4d89-b3cd-6dede0e3720
+      8/plugin-ocr-ocr_baidu-1.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3/plugin-
+      ocr-ocr_baidu-1.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 control=null 
+      status=195 numfailed=null lastmod=1795619153116 notificationpackage=com.xiaomi.aiservice notificationclass=null 
+      notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null uid=10428 otheruid=null 
+      title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 is_visible_in_downloads_ui=1 
+      bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 errorMsg=111:net disallowed by requestor 
+      allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16576:
+      _id=16576 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/model/2e62088a-57b6-47cc-a7e4-821ab49d1b5c
+      /ocrgve_resource_generalocr-1.taiyi.model method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/model/ocr_model_baidu/2/ocrgve_re
+      source_generalocr-1.taiyi.model otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795619153097 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
+Download #16575:
+      _id=16575 
+      uri=https://ai-model-cdn-intl.engine.miui.com/ai-taiyi-platform-bucket/deploy/plugin/b16244be-c1b2-4423-8d4f-6230934a84b
+      a/plugin-aisearch-aisearch_qnn-3.taiyi method=null entity=null no_integrity=null 
+      hint=file:///storage/emulated/0/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8/plugin-ais
+      earch-aisearch_qnn-3.taiyi otaupdate=null _data=null mimetype=null destination=4 no_system=null visibility=2 
+      control=null status=195 numfailed=null lastmod=1795619153048 notificationpackage=com.xiaomi.aiservice 
+      notificationclass=null notificationextras=null useragent=null referer=null total_bytes=-1 current_bytes=0 etag=null 
+      uid=10428 otheruid=null title= description= scanned=2 is_public_api=1 allow_roaming=1 allowed_network_types=2 
+      is_visible_in_downloads_ui=1 bypass_recommended_size_limit=0 mediaprovider_uri=null deleted=0 
+      errorMsg=111:net disallowed by requestor allow_metered=1 allow_write=0 flags=0 serverIp=null mediastore_uri=null 
+      download_extra2={"bypass_recommended_size_limit":true} xl_task_open_mark=0 
+      
