@@ -1,36 +1,39 @@
-# HyperOS: AI リソース「.taiyi」の無限増殖
+# HyperOS: AI リソース「.taiyi」が無限に増え続ける問題
 
-**日本語版**（English follows below）
+**日本語**（English follows below）
 
 **状況**: 2026-11-15 に Xiaomi 日本カスタマーサービスへ報告済み。受付番号 `X26111541474`。
-回答は「キャリアモデルにつき販売元へ」。修正は未提供。純正・非 root 環境で再現。
+返答は「キャリアモデルなので販売元へ」。修正はまだ出ていない。純正・未 root の端末で再現する。
 
 | 項目 | 内容 |
 |---|---|
-| 機種 | Xiaomi 14T Pro（`A402XM` / `rothko_jp`、SoftBank 日本向けキャリアモデル） |
-| ROM | HyperOS `OS3.0.4.0.WNNJPSB` / Android 16（SDK 36） |
-| 登録元 | `com.xiaomi.aiservice` `3.1.7_65de523_260111_exp`（310067） |
-| 別名生成 | `com.android.providers.downloads` `25.02.07.109` |
-| 累計削除量 | 約 13 GB |
+| 機種 | Xiaomi 14T Pro（`A402XM` / `rothko_jp`、SoftBank の日本向けキャリアモデル） |
+| OS | HyperOS `OS3.0.4.0.WNNJPSB` / Android 16（SDK 36） |
+| ダウンロードを登録するアプリ | `com.xiaomi.aiservice` `3.1.7_65de523_260111_exp`（310067） |
+| 別名を付けて保存するアプリ | `com.android.providers.downloads` `25.02.07.109` |
+| これまでに削除した量 | 約 13 GB |
 
-## 概要
+## 何が起きているか
 
-`com.xiaomi.aiservice`（Taiyi フレームワーク）が同一ファイル名を Android の
-`DownloadManager` へ反復登録する。HyperOS の DownloadProvider は宛先が既存の場合、
-上書きもエラーも実施せず `-1`、`-2` の別名で保存する。正常系ではインストール完了後に
-ステージ済みファイルを削除するが、`tag` / `wps` / `ai_search` / `ocr_baidu` では
-削除が実行されず、リトライ毎に複製が蓄積する。
+`com.xiaomi.aiservice`（Taiyi フレームワーク）が、毎回同じファイル名で Android の
+`DownloadManager` にダウンロードを登録する。保存先にすでにファイルがあると、HyperOS の
+DownloadProvider は上書きもせず、エラーも出さずに `-1`、`-2` と別名を付けて保存する。
 
-設定の「Wi-Fi で自動アップデート」を OFF にしても停止しない。UI に削除・リセット手段は存在しない。
+本来はインストールが終わった時点で一時ファイルを消す作りになっている。ところが
+`tag` / `wps` / `ai_search` / `ocr_baidu` ではこの削除が行われないため、再試行のたびに
+複製が増えていく。
 
-## 発生箇所
+設定の「Wi-Fi で自動アップデート」を OFF にしても止まらない。削除やリセットの手段も
+UI にはない。
+
+## どこにたまるか
 
 ```
 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/<リソース>/<バージョン>/
 ```
 
-アプリ専用外部領域のため、通常のファイル管理アプリからは参照不可。`find /sdcard` も
-`Android/data` へ進入しない。
+アプリ専用の領域なので、ふつうのファイル管理アプリからは見えない。`find /sdcard` も
+`Android/data` の中までは探さない。
 
 ## 実測
 
@@ -42,14 +45,14 @@
 | 2026-11-15 | `plugin/ai_search_mtk/7/` | 106（`-3-1` 〜 `-3-105`） | 1.3 MB |
 | 2026-11-22 | `plugin/ocr_plugin_baidu/3/` | 30 | 557 MB |
 | 2026-11-22 | `model/ocr_model_baidu/2/` | 30（`…-1.taiyi-N.model`） | 341 MB |
-| 2026-11-28 | `plugin/ocr_plugin_baidu/3/` ほか | 36（suspend 後の追加分） | 360 MB |
+| 2026-11-28 | `plugin/ocr_plugin_baidu/3/` ほか | 36（停止操作の後に増えた分） | 360 MB |
 
-- ディレクトリ内の複製はすべてバイト単位で同一（78,552,271 B のファイルは `md5 27605b3a…`）
-- 78 MB の複製が 2 分間に 100 個以上生成された事例あり
-- 生成日の集中: 08-07/08/18/22/24/26/28/29/30/31、09-07/10/19/20/24、10-19/24/30、11-22/28
-- `.taiyi` のみならず `.model` にも同一現象（`…-1.taiyi-19.model`、11.9 MB 等）
+- 同じディレクトリの複製は、すべてバイト単位で同じ（78,552,271 B のファイルは `md5 27605b3a…`）
+- 78 MB の複製が 2 分間に 100 個以上できた例がある
+- 増加が集中した日: 08-07/08/18/22/24/26/28/29/30/31、09-07/10/19/20/24、10-19/24/30、11-22/28
+- `.taiyi` だけでなく `.model` も同じ扱いを受ける（`…-1.taiyi-19.model`、11.9 MB など）
 
-## 原因（logcat により確認）
+## 原因（logcat で確認）
 
 ```
 Taiyi-Service(aiservice:main)-AIConfigurations: statisticsResource framework_f3 7 required but not found!
@@ -61,22 +64,23 @@ DownloadManager_Job: use xunlei (false) , id=16054,tid=260 frompackage=com.xiaom
 DownloadManager: Deleting .../framework_f3/7/plugin-framework-framework_f3-7.taiyi via provider delete
 ```
 
-1. `com.xiaomi.aiservice` が固定の宛先 URI で `DownloadManager.enqueue()` を反復実行する
-2. 宛先が既存の場合、DownloadProvider が
-   `generateAvailableFilenameLocked` / `isFilenameAvailableLocked`（Xunlei 系
-   `FileDownloader$DownloadFilenameCreateListener`）により別名を生成する
-3. 正常系は `installSync` の直後にステージ済みファイルを削除する（`framework_f3` で確認）
-4. `tag` / `wps` / `ai_search` / `ocr_baidu` では当該削除が実行されない
-5. `wps` はインストール自体が未完了（`/data/user_de/0/com.xiaomi.aiservice/taiyi/plugin/` に
-   `wps` ディレクトリが存在しない）ため `statisticsResource wps 4 required but not found!` が
-   解消せず、ダウンロードが反復される
+1. `com.xiaomi.aiservice` が、保存先を固定したまま `DownloadManager.enqueue()` を何度も呼ぶ
+2. 保存先がすでにあると、DownloadProvider が
+   `generateAvailableFilenameLocked` / `isFilenameAvailableLocked`（Xunlei 系の
+   `FileDownloader$DownloadFilenameCreateListener`）で別名を作る
+3. 正常な場合は `installSync` の直後に一時ファイルを消している（`framework_f3` で確認）
+4. `tag` / `wps` / `ai_search` / `ocr_baidu` では、この削除が実行されない
+5. `wps` はインストールそのものが終わっていない（`/data/user_de/0/com.xiaomi.aiservice/taiyi/plugin/`
+   に `wps` のディレクトリがない）。そのため `statisticsResource wps 4 required but not found!` が
+   消えず、ダウンロードが繰り返される
 
-詳細: [`evidence/log-excerpt.txt`](evidence/log-excerpt.txt)
+抜粋: [`evidence/log-excerpt.txt`](evidence/log-excerpt.txt)
 
-## 滞留キュー（増殖の主要因）
+## 待ち行列にたまる重複
 
-アプリは同一リソースの保留中存在を確認しない。Wi-Fi 未接続の期間中に `checkDownloadAll` の
-実行毎に `DownloadManager` の行が追加され、Wi-Fi 接続時に一斉実行される。
+アプリは、同じリソースのダウンロードがすでに待っているかを確認しない。Wi-Fi につながって
+いない間に `checkDownloadAll` が動くたびに `DownloadManager` の行が増え、Wi-Fi につながった
+瞬間に一斉に走る。
 
 ```
 Download #16598: ocr-ocr_baidu-1.taiyi  destination=4 status=195
@@ -85,35 +89,34 @@ Download #16597: source_generalocr-1.taiyi.model  uid=10428
 Download #16596: ...aisearch_qnn-3.taiyi          uid=10428
 ```
 
-- 保留 21 件、すべて `uid=10428`、すべて `status=195`（`STATUS_WAITING_FOR_NETWORK`）
-- `destination=4`（`DESTINATION_FILE_URI`）、`_data=null` のため、システムの「ダウンロード」
-  アプリには名称なしの「キューに登録済み」として表示される
-- 同一 3 リソースが `#16585` 〜 `#16598` まで重複登録されていた
+- 待ち状態が 21 件、すべて `uid=10428`、すべて `status=195`（`STATUS_WAITING_FOR_NETWORK`）
+- `destination=4`（`DESTINATION_FILE_URI`）で `_data=null` のため、システムの「ダウンロード」
+  アプリには名前のない「キューに登録済み」として並ぶ
+- 同じ 3 つのリソースが `#16585` 〜 `#16598` まで重複して登録されていた
 
-詳細: [`evidence/2026-11-26-queued-downloads.txt`](evidence/2026-11-26-queued-downloads.txt)
+抜粋: [`evidence/2026-11-26-queued-downloads.txt`](evidence/2026-11-26-queued-downloads.txt)
 
-## 停止操作の無効
+## 止められなかったこと
 
 | 操作 | 結果 |
 |---|---|
-| 設定「モデルを管理」→「Wi-Fi で自動アップデート」OFF | 停止せず（11-22、11-28 にも増加） |
-| `adb shell pm clear com.android.providers.downloads` | キュー消去は成功。再発は継続 |
-| `adb shell cmd package suspend --user 0 com.xiaomi.aiservice` | 停止せず（11-28 に 36 個 / 約 360 MB 増加） |
-| `adb shell pm disable-user --user 0 com.xiaomi.aiservice` | HyperOS により拒否（`Cannot disable system packages`） |
+| 設定「モデルを管理」→「Wi-Fi で自動アップデート」を OFF | 止まらない（11-22、11-28 にも増加） |
+| `adb shell pm clear com.android.providers.downloads` | 待ち行列は消せた。再発は続く |
+| `adb shell cmd package suspend --user 0 com.xiaomi.aiservice` | 止まらない（11-28 に 36 個 / 約 360 MB 増加） |
+| `adb shell pm disable-user --user 0 com.xiaomi.aiservice` | HyperOS に拒否される（`Cannot disable system packages`） |
 
-`content://downloads/all_downloads` への削除は shell 権限では拒否
-（`ACCESS_ALL_DOWNLOADS` 必須）。
+shell 権限では `content://downloads/all_downloads` を削除できない（`ACCESS_ALL_DOWNLOADS` が必要）。
 
 ## 影響
 
-- ストレージ消費（1 回の症状で最大 11.7 GB、累計約 13 GB）
-- 同一 78 MB の反復取得による通信量・バッテリー消費
-- 原因の特定が困難なため、初期化を促される事例に接続
+- ストレージを消費する（1 回の症状で最大 11.7 GB、累計で約 13 GB）
+- 同じ 78 MB を取り直し続けるため、通信量とバッテリーを無駄に使う
+- 原因が分かりにくく、初期化を勧められる事例につながる
 
 ## 回避策
 
-連番の複製のみを削除する（基準名は保持、基準名なしの 2 件以上の群は全削除）。
-`.taiyi` と `.model` の双方を対象とする。
+連番の複製だけを消す（基準名は残す。基準名がなく 2 件以上ある群は全部消す）。
+`.taiyi` と `.model` の両方が対象。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\cleanup_taiyi.ps1           # 事前確認
@@ -123,37 +126,36 @@ powershell -ExecutionPolicy Bypass -File .\scripts\cleanup_taiyi.ps1 -Execute  #
 端末内（toybox sh）版: [`scripts/taiyi_clean.sh`](scripts/taiyi_clean.sh) —
 `sh taiyi_clean.sh list|delete`
 
-証拠保全用: [`scripts/capture_evidence.ps1`](scripts/capture_evidence.ps1)
-（削除前に実行）。
+証拠を残すには [`scripts/capture_evidence.ps1`](scripts/capture_evidence.ps1) を削除前に実行する。
 
-## 修正要望（Xiaomi 向け）
+## 修正してほしいこと（Xiaomi 向け）
 
-1. インストール完了後、**失敗時も含めて**ステージ済み `.taiyi` を削除する
-2. 宛先が既存の場合は再取得せず再利用、または上書きする
-3. 保留中の同一リソースを重複登録しない（キュー投入前の重複排除）
-4. インストール失敗リソースに対して再試行回数の上限とバックオフを設定する
-5. ユーザーが失敗リソースを削除・リセットできる UI を提供する
+1. インストールが終わったら、**失敗した場合も**一時ファイルの `.taiyi` を消す
+2. 保存先にファイルがあれば、取り直さずに再利用するか上書きする
+3. 待ち行列に入れる前に、同じリソースがすでに待っていないか確認する
+4. インストールに失敗するリソースは、再試行の回数に上限を設けて間隔を空ける
+5. 失敗したリソースをユーザーが消したりリセットしたりできる UI を用意する
 
 ## 経緯
 
 - 2026-08 上旬〜 断続的に発生
-- 2026-09-30 原因特定、約 11 GB 削除
-- 2026-11-15 Xiaomi 日本窓口へ報告（受付番号 `X26111541474`）、「販売元へ」との回答
-- 2026-11-22 別リソースで再発（`ocr_baidu`、`.model`）
-- 2026-11-26 滞留キュー 21 件を確認、設定 OFF・キュー消去・suspend を実施
-- 2026-11-28 suspend 後も 36 個 / 約 360 MB 増加
-- 2026-11-30 再削除（累計約 13 GB）、SoftBank 店頭にて技術窓口への取り次ぎを依頼
+- 2026-09-30 原因を特定し、約 11 GB を削除
+- 2026-11-15 Xiaomi 日本窓口へ報告（受付番号 `X26111541474`）。「販売元へ」との返答
+- 2026-11-22 別のリソースで再発（`ocr_baidu`、`.model`）
+- 2026-11-26 待ち行列 21 件を確認。設定 OFF・待ち行列の削除・suspend を実施
+- 2026-11-28 suspend の後も 36 個 / 約 360 MB 増加
+- 2026-11-30 再度削除（累計約 13 GB）。SoftBank 店頭で技術窓口への取り次ぎを依頼
 
-## リポジトリ構成
+## リポジトリの構成
 
 ```
-docs/      概要スライド（PDF）、詳細レポート（PDF）、表紙（PNG）、調査記録、報告文、Xiaomi 回答
-evidence/  ls -la 実出力、logcat 抜粋、滞留キュー、UI ダンプ、画面キャプチャ、dumpsys
+docs/      概要スライド（PDF）、詳細レポート（PDF）、表紙（PNG）、調査記録、報告文、Xiaomi の返答
+evidence/  ls -la の実出力、logcat 抜粋、待ち行列、UI ダンプ、画面キャプチャ、dumpsys
 scripts/   証拠保全、重複削除（PowerShell / sh）、常駐ガード
-outreach/  Xiaomi / SoftBank / Xiaomi Community / X 向け送付文
+outreach/  Xiaomi / SoftBank / Xiaomi Community / X 向けの送付文
 ```
 
-Xiaomi のバイナリ（APK / DEX / モデル）は不含。テキスト証拠と自作スクリプトのみを収録。
+Xiaomi のバイナリ（APK / DEX / モデル）は入れていない。テキストの証拠と自作スクリプトのみ。
 
 ---
 
