@@ -1,0 +1,8 @@
+      1 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/7
+     13 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ai_search_mtk/8
+     13 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/ocr_plugin_baidu/3
+      1 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/tag/5
+      1 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/tag/7
+      1 /sdcard/Android/data/com.xiaomi.aiservice/files/download/taiyi/plugin/wps/4
+509M	/sdcard/Android/data/com.xiaomi.aiservice/files/download
+/dev/fuse       235G 162G   72G  70% /storage/emulated
