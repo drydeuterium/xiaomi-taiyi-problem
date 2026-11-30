@@ -159,13 +159,17 @@ adb shell "pm clear com.android.providers.downloads"   # works: wipes the whole 
 adb shell "pm disable-user --user 0 com.xiaomi.aiservice"
 # SecurityException: Cannot disable system packages.   (HyperOS)
 
-adb shell "cmd package suspend --user 0 com.xiaomi.aiservice"   # works, reversible
+adb shell "cmd package suspend --user 0 com.xiaomi.aiservice"   # accepted, reversible
 adb shell "am force-stop com.xiaomi.aiservice"
 # revert: adb shell "cmd package unsuspend --user 0 com.xiaomi.aiservice"
+#
+# NOTE: suspension does NOT actually stop the downloads. Two days after suspending
+# (2026-11-28) another 36 files / ~360 MB appeared. ContentProvider access from
+# Gallery appears to start the process regardless of the suspended state.
 ```
 
-Suspension stops the service (no new downloads) but also takes Gallery's AI tagging,
-AI search, OCR and translation offline. Profiles other than user 0 (e.g. a work profile)
+Suspension takes Gallery's AI tagging, AI search, OCR and translation offline, but — as
+measured — it does **not** stop the downloads. Profiles other than user 0 (e.g. a work profile)
 must be handled separately — shell cannot touch them.
 
 ## Suggested fix (for Xiaomi)
@@ -217,4 +221,5 @@ No Xiaomi binaries (APK/DEX/models) are included — only text evidence and my o
 システムコンポーネントであり、販売元では修正できない。
 
 詳細レポート: [`docs/taiyi-report-ja.pdf`](docs/taiyi-report-ja.pdf)（4 ページ）
+
 
